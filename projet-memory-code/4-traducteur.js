@@ -101,8 +101,10 @@ class Traducteur {
   }
 
   // Raccourci pour récupérer un texte traduit dans la langue actuelle.
+  // Si la clé n'existe pas, affiche la clé elle-même plutôt que de planter.
   t(cle) {
-    return this.traductions[cle][this.langueActuelle];
+    const textes = this.traductions[cle];
+    return textes !== undefined ? textes[this.langueActuelle] : cle;
   }
 
   // Passe à la langue suivante (cycle : fr -> de -> en -> fr -> ...).

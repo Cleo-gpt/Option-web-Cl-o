@@ -22,6 +22,7 @@ class Partie {
     this.cartesRetournees = [];
     this.paireEnAttente = false; // true pendant la petite pause où on affiche 2 cartes qui ne correspondent pas
     this.enPause = false;        // true pendant que le livre est rouvert en cours de partie
+    this.terminee = false;       // true dès que terminer() est appelée : la partie ne doit plus rien faire ensuite
 
     // Chronomètre de la partie (minutes : secondes)
     this.identifiantChrono = null;
@@ -159,7 +160,10 @@ class Partie {
       const bouton = document.createElement("button");
       bouton.className = "carte";
       bouton.id = `carte-${carte.id}`;
-      bouton.addEventListener("click", () => this.choisirCarte(carte.id));
+      // Pendant le tour de l'ordinateur, les clics du joueur humain sont ignorés.
+      bouton.addEventListener("click", () => {
+        if (!this.joueurs[this.joueurActuelIndex].estRobot) this.choisirCarte(carte.id);
+      });
 
       // Le dos (face cachée) est posé en CSS via background-image (voir .carte
       // dans 6-style.css) : il suit automatiquement le thème choisi. Seule l'image
@@ -183,6 +187,7 @@ class Partie {
   // 6-style.css), pour mettre en valeur les paires du joueur actif.
   rafraichirCarte(carte) {
     const bouton = document.getElementById(`carte-${carte.id}`);
+    if (bouton === null) return; // plateau déjà remplacé par celui d'une autre partie
     bouton.classList.toggle("retournee", carte.retournee);
     bouton.classList.toggle("trouvee", carte.trouvee);
     bouton.classList.toggle("estompee", carte.trouvee && carte.joueurTrouveurIndex !== this.joueurActuelIndex);
@@ -248,6 +253,8 @@ class Partie {
   // ===================================================================
 
   demarrerTour() {
+    if (this.terminee) return;
+
     this.cartesRetournees = [];
     this.allumerLumiereJoueurActuel();
     this.rafraichirEstompageCartesTrouvees();
@@ -256,15 +263,20 @@ class Partie {
     elementsHTML.tempsTourAffichage.textContent = `${this.secondesRestantesTour}s`;
     this.secondesDebutTourJoueur = this.secondesEcoulees;
 
-    this.lancerMinuteurTour();
+    // En pause (livre ouvert), le minuteur et le robot attendent reprendre().
+    if (this.enPause) return;
 
-    // Si c'est le tour de l'ordinateur, il joue automatiquement après un court délai.
-    const joueurActuel = this.joueurs[this.joueurActuelIndex];
-    if (joueurActuel.estRobot) {
-      setTimeout(() => {
-        if (!this.enPause) this.jouerTourRobot();
-      }, 800);
-    }
+    this.lancerMinuteurTour();
+    this.programmerTourRobot();
+  }
+
+  // Si c'est le tour de l'ordinateur, il joue automatiquement après un court délai.
+  programmerTourRobot() {
+    if (!this.joueurs[this.joueurActuelIndex].estRobot) return;
+
+    setTimeout(() => {
+      if (!this.enPause && !this.terminee) this.jouerTourRobot();
+    }, 800);
   }
 
   // Démarre le décompte du tour à partir de la valeur actuelle de
@@ -278,7 +290,13 @@ class Partie {
 
       if (this.secondesRestantesTour <= 0) {
         // Le temps est écoulé : le joueur n'a pas terminé son tour, il perd un coeur.
+        // Une carte retournée seule est recachée, sinon elle resterait visible
+        // pour toujours et la partie ne pourrait plus être gagnée.
         clearInterval(this.identifiantMinuteurTour);
+        this.cartesRetournees.forEach((carte) => {
+          carte.cacher();
+          this.rafraichirCarte(carte);
+        });
         this.perdreCoeurJoueurActuel();
         this.passerAuJoueurSuivant();
       }
@@ -287,11 +305,12 @@ class Partie {
 
   // Le joueur (ou le robot) clique sur une carte pour la retourner.
   choisirCarte(idCarte) {
+    if (this.terminee) return; // partie finie : plus aucun clic n'est pris en compte
     if (this.enPause) return; // le livre est ouvert : le plateau est bloqué
     if (this.paireEnAttente) return; // on attend que la paire précédente soit masquée
 
     const carte = this.cartes.find((c) => c.id === idCarte);
-    if (carte.estVisible()) return; // carte déjà visible : rien à faire
+    if (carte === undefined || carte.estVisible()) return; // carte introuvable ou déjà visible : rien à faire
     if (this.cartesRetournees.length >= 2) return; // déjà 2 cartes retournées ce tour-ci
 
     // Le chrono de la partie démarre seulement au tout premier clic sur une carte.
@@ -328,6 +347,8 @@ class Partie {
     this.joueurs[this.joueurActuelIndex].enregistrerTempsReflexion(tempsReflexion);
 
     setTimeout(() => {
+      if (this.terminee) return;
+
       if (estUnePaire) {
         carteA.marquerTrouvee(this.joueurActuelIndex);
         carteB.marquerTrouvee(this.joueurActuelIndex);
@@ -387,7 +408,9 @@ class Partie {
 
   // Passe la main au prochain joueur encore en vie.
   passerAuJoueurSuivant() {
-    if (gestionnaireEcrans.actuel !== "jeu") return; // la partie est peut-être déjà terminée
+    // Partie déjà terminée (ou plus personne en vie) : sans cette sécurité, la
+    // boucle ci-dessous chercherait un joueur en vie à l'infini et figerait la page.
+    if (this.terminee || this.plusAucunJoueurEnVie()) return;
 
     do {
       this.joueurActuelIndex = (this.joueurActuelIndex + 1) % this.joueurs.length;
@@ -497,13 +520,23 @@ class Partie {
   // Le robot joue son tour : un court délai avant chaque clic pour rester
   // lisible à l'écran, comme un joueur qui regarde le plateau avant de choisir.
   jouerTourRobot() {
-    if (gestionnaireEcrans.actuel !== "jeu") return;
+    if (this.terminee || this.paireEnAttente) return;
+
+    // Le robot a été mis en pause entre ses 2 clics : il retourne seulement
+    // la deuxième carte, au hasard parmi les cachées.
+    if (this.cartesRetournees.length === 1) {
+      const deuxiemeCarte = this.carteAuHasard();
+      if (deuxiemeCarte !== undefined) this.choisirCarte(deuxiemeCarte.id);
+      return;
+    }
+    if (this.cartesRetournees.length >= 2) return;
 
     const [premiereCarte, deuxiemeCarte] = this.choisirCartesRobot();
+    if (premiereCarte === undefined || deuxiemeCarte === undefined) return; // plus assez de cartes cachées
     this.choisirCarte(premiereCarte.id);
 
     setTimeout(() => {
-      if (gestionnaireEcrans.actuel !== "jeu" || this.enPause) return;
+      if (this.terminee || this.enPause) return;
       this.choisirCarte(deuxiemeCarte.id);
     }, 600);
   }
@@ -550,13 +583,20 @@ class Partie {
   }
 
   reprendre() {
+    if (this.terminee) return;
+
     this.enPause = false;
     // Le chrono ne reprend que s'il avait déjà démarré (le joueur a pu ouvrir
     // le livre en pause avant même d'avoir retourné sa première carte).
     if (this.chronoDemarre) {
       this.lancerChrono();
     }
+    // Pendant la vérification d'une paire, verifierPaire() relance elle-même
+    // le tour suivant : rien à relancer ici.
+    if (this.paireEnAttente) return;
+
     this.lancerMinuteurTour();
+    this.programmerTourRobot(); // le robot finit son tour s'il a été interrompu
   }
 
 
@@ -575,6 +615,9 @@ class Partie {
   // ===================================================================
 
   terminer(resultat) {
+    if (this.terminee) return; // une partie ne se termine qu'une seule fois
+    this.terminee = true;
+
     this.arreterChrono();
     clearInterval(this.identifiantMinuteurTour);
 
