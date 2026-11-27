@@ -70,15 +70,12 @@ class Menu {
 
   // Certains thèmes ont moins de symboles disponibles que d'autres (voir
   // ThemeVisuel.nbCartesMax() dans 4-theme-visuel.js) : leurs boutons "Nombre de
-  // cartes" au-delà de cette limite sont désactivés. Le mode solo est en plus
-  // toujours limité à 32 cartes (une partie à un seul joueur avec un trop
-  // grand plateau devient longue et répétitive). Si le nombre de cartes déjà
-  // choisi n'est plus disponible, on désélectionne ce bouton (le joueur doit
-  // en choisir un autre valide).
+  // cartes" au-delà de cette limite sont désactivés. Quel que soit le mode, le
+  // maximum est donc de 28 paires (56 cartes) avec les thèmes actuels.
+  // Si le nombre de cartes déjà choisi n'est plus disponible, on
+  // désélectionne ce bouton (le joueur doit en choisir un autre valide).
   mettreAJourLimiteCartes() {
-    const nbCartesMaxSolo = 32;
-    const nbCartesMaxTheme = catalogueThemes.themes[this.theme].nbCartesMax();
-    const nbCartesMax = this.mode === "solo" ? Math.min(nbCartesMaxSolo, nbCartesMaxTheme) : nbCartesMaxTheme;
+    const nbCartesMax = catalogueThemes.themes[this.theme].nbCartesMax();
 
     document.querySelectorAll("[data-cartes]").forEach((bouton) => {
       const nbCartesBouton = Number(bouton.dataset.cartes);
