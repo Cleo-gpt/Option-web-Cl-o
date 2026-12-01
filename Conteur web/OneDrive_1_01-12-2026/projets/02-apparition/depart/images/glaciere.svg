@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" width="1200" height="800" role="img">
+  <title>La glacière en bois (illustration provisoire)</title>
+  <rect width="1200" height="800" fill="#c9d6e0"/>
+  <path d="M0 330 L160 250 L300 310 L470 220 L640 300 L820 230 L1000 300 L1200 240 V420 H0Z" fill="#2c3e3a"/>
+  <rect y="420" width="1200" height="380" fill="#e6edf2"/>
+  <path d="M380 600 V420 L600 300 L820 420 V600Z" fill="#7a5a3c"/><rect x="560" y="490" width="80" height="110" fill="#4a3624"/>
+  <text x="40" y="770" font-family="system-ui, sans-serif" font-size="22" fill="#33475b" opacity=".7">Illustration provisoire — l'originale manque dans le pack</text>
+</svg>
