@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>La Friche des Câbles — quatre époques · exemple M06</title>
+    <meta name="description" content="Exemple du métier Conteur web : une ancienne câblerie racontée en quatre époques, avec des animations liées au défilement écrites en CSS seul." />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="wrap site-header__row">
+        <p class="site-header__brand">La Friche des Câbles</p>
+        <nav class="site-header__nav" aria-label="Chapitres">
+          <a href="#epoque-1924">1924</a>
+          <a href="#epoque-1981">1981</a>
+          <a href="#epoque-2006">2006</a>
+          <a href="#epoque-aujourd-hui">Aujourd’hui</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro wrap" id="intro">
+        <p class="intro__kicker">Vallée · une nef, quatre arrêts</p>
+        <h1 class="intro__title">La même verrière. Quatre silences différents.</h1>
+        <p class="intro__lead">
+          On descend. La nef travaille, puis elle se vide, puis les ronces
+          prennent le béton, puis des tables claires reviennent sous le même
+          jour. Un lieu qui a changé. Pas une salle de concert.
+        </p>
+      </section>
+
+      <section class="chapter chapter--1924" id="epoque-1924">
+        <div class="chapter__stage">
+          <p class="chapter__filigrane" aria-hidden="true">1924</p>
+          <img
+            class="chapter__img"
+            src="images/epoque-1924.webp"
+            width="1600"
+            height="900"
+            alt="Nef de l’usine en 1924 : tourets de cuivre, ouvriers aux établis, vapeur sous la verrière"
+          />
+          <div class="chapter__card">
+            <p class="chapter__year">1924</p>
+            <h2 class="chapter__title">Le cuivre tourne</h2>
+            <p class="chapter__text">
+              La nef est pleine. Les tourets occupent le sol. On entend le
+              métal avant de voir la montagne au fond de la porte.
+            </p>
+            <p class="chapter__note">Mouvement : l’image se rapproche un peu.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--1981" id="epoque-1981">
+        <div class="chapter__stage">
+          <p class="chapter__filigrane" aria-hidden="true">1981</p>
+          <img
+            class="chapter__img" loading="lazy"
+            src="images/epoque-1981.webp"
+            width="1600"
+            height="900"
+            alt="Nef en 1981, dernier quart : bancs presque vides, un ouvrier s’éloigne vers la porte ouverte sur les Alpes"
+          />
+          <div class="chapter__card">
+            <p class="chapter__year">1981</p>
+            <h2 class="chapter__title">Le dernier quart</h2>
+            <p class="chapter__text">
+              Les néons restent. Les établis aussi. Un homme marche vers la
+              porte, une caisse à la main. Derrière lui, la montagne n’a pas
+              bougé.
+            </p>
+            <p class="chapter__note">Mouvement : un voile froid se pose.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--2006 chapter--silence" id="epoque-2006">
+        <div class="chapter__stage">
+          <p class="chapter__filigrane" aria-hidden="true">2006</p>
+          <img
+            class="chapter__img" loading="lazy"
+            src="images/epoque-2006.webp"
+            width="1600"
+            height="900"
+            alt="Nef abandonnée en 2006 : tourets vides, ronces dans le béton, verrière cassée"
+          />
+          <div class="chapter__card">
+            <p class="chapter__year">2006</p>
+            <h2 class="chapter__title">Les ronces</h2>
+            <p class="chapter__text">
+              Plus personne. Les tourets sont vides. L’herbe pousse dans les
+              joints. On descend, et rien ne bouge : le silence est écrit.
+            </p>
+            <p class="chapter__note">Mouvement : aucun.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="chapter chapter--now" id="epoque-aujourd-hui">
+        <div class="chapter__stage">
+          <img
+            class="chapter__img" loading="lazy"
+            src="images/epoque-aujourd-hui.webp"
+            width="1600"
+            height="900"
+            alt="La même nef aujourd’hui : tables claires, plantes, un vélo contre le mur de brique, lumière du soir"
+          />
+          <div class="chapter__card">
+            <p class="chapter__year">Aujourd’hui</p>
+            <h2 class="chapter__title">Les ateliers</h2>
+            <p class="chapter__text">
+              La brique est la même. Les tables ont changé. Un vélo, des
+              plantes, le jour encore. On n’a pas reconstruit la montagne :
+              on a rangé le sol.
+            </p>
+            <p class="chapter__note">Mouvement : la lumière se dégage.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          Exemple du métier M06 · La Friche des Câbles est un lieu fictif ·
+          images générées pour le cours · animations en CSS seul, sans
+          JavaScript · même récit en version sobre :
+          <a href="../05-friche-cables-sobre/index.html">05-friche-cables-sobre</a>.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>
