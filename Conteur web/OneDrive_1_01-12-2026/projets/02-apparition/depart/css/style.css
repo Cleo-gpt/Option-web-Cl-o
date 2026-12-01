@@ -72,6 +72,7 @@ img {
 .chapitre__image {
   width: 100%;
   border-radius: .5rem;
+  data-apparition: fade-in;
 }
 
 .chapitre h2 {
