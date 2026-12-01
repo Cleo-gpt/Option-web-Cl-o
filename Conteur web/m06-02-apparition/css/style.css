@@ -94,3 +94,24 @@ img {
   color: var(--encre-douce);
   background: var(--glace);
 }
+
+/* ---------- Apparition (planche : chapitres 1, 3, 4 et 5) ----------
+   - préfixe .js : sans JavaScript, la classe n'existe pas et tout reste visible ;
+   - dans no-preference : avec « réduire les animations », rien n'est caché ;
+   - uniquement opacity et transform. */
+@media (prefers-reduced-motion: no-preference) {
+  .js [data-apparition] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity .6s ease-out, transform .6s ease-out;
+  }
+
+  .js [data-apparition="lente"] {
+    transition-duration: 1.2s;
+  }
+
+  .js [data-apparition].est-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
