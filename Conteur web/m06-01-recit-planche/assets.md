@@ -1,6 +1,6 @@
 # Les assets
 
-> ⚠️ **Dimensions et poids réels non relevés.** Le dossier `images/` du pack reçu le 1er décembre 2026 est vide : les cinq fichiers annoncés dans `sources-images.md` n'y sont pas. Les colonnes « réel » sont à compléter dès que les images seront récupérées (Aperçu sur macOS : Outils → Afficher l'inspecteur ; ou `sips -g pixelWidth -g pixelHeight fichier.jpg` pour les dimensions et `ls -lh` pour le poids). Les textes alternatifs sont à relire en regardant chaque image.
+> ⚠️ **Dimensions et poids réels non relevés.** Le dossier `images/` du pack reçu le 1er décembre 2026 est vide : les cinq fichiers annoncés dans `sources-images.md` n'y sont pas. Vérifié dans l'archive d'origine (`OneDrive_1_01-12-2026.zip`) : `projets/01-recit-planche/depart/images/` y est déjà vide, comme les dossiers `images/` des exercices 02 à 08. Images à demander à l'enseignant·e. Les dimensions et poids **visés** ci-dessous sont fixés ; seuls les relevés **réels** manquent. Les colonnes « réel » sont à compléter dès que les images seront récupérées (Aperçu sur macOS : Outils → Afficher l'inspecteur ; ou `sips -g pixelWidth -g pixelHeight fichier.jpg` pour les dimensions et `ls -lh` pour le poids). Les textes alternatifs sont à relire en regardant chaque image.
 
 | Fichier final | Chapitre | Rôle dans le récit | Dimensions | Format | Poids visé | Crédit et licence | Texte alternatif |
 |---|---|---|---|---|---|---|---|
