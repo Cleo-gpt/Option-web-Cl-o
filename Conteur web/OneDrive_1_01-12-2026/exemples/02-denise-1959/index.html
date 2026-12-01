@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="fr" class="sans-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Denise, 1959 — par le hublot, jusqu’à 350 mètres · exemple M06</title>
+  <meta name="description" content="Exemple du métier Conteur web : une plongée de 1959 dans la soucoupe de Cousteau, vue par le hublot, racontée au fil du défilement avec GSAP et ScrollTrigger.">
+  <!-- Avant même que la page s’affiche : si JavaScript tourne et que le système
+       ne demande pas de réduire les animations, on prépare la version animée.
+       Sinon, la classe « sans-js » reste et la page est un article. -->
+  <script>
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      document.documentElement.classList.replace('sans-js', 'anime');
+    } else {
+      document.documentElement.classList.replace('sans-js', 'calme');
+    }
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#recit">Aller au récit</a>
+
+  <header class="bar">
+    <p class="bar__brand">Denise · SP-350</p>
+    <p class="bar__prof" id="prof-m">surface</p>
+    <nav class="bar__nav" aria-label="Chapitres">
+      <a href="#surface">Le pont</a>
+      <a href="#descente">Le hublot</a>
+      <a href="#retour">Ce qui reste</a>
+    </nav>
+  </header>
+  <div class="progres" aria-hidden="true"><i class="progres__barre"></i></div>
+
+  <main id="recit">
+
+    <!-- 1. LE PONT : le navire, la grue, puis Denise qui s’enfonce. -->
+    <section class="surface" id="surface">
+      <div class="surface__cadre">
+        <img class="surface__img surface__img--pont" src="images/surface.webp" width="1280" height="720"
+             alt="Un navire de recherche des années 1950, coque jaune rouillée et grue à l’arrière, sur une mer calme.">
+        <img class="surface__img surface__img--mise" src="images/mise-a-leau.webp" width="1280" height="720"
+             alt="La soucoupe jaune, suspendue à la grue, descend vers l’eau le long du navire.">
+        <!-- Le plongeon : vu de sous l’eau, la soucoupe s’éloigne vers le bas. -->
+        <div class="plongeon" aria-hidden="true">
+          <img class="plongeon__eau" src="images/sous.webp" width="1280" height="720" alt="">
+          <img class="plongeon__denise" src="images/denise.webp" width="800" height="445" alt="">
+          <div class="plongeon__bulles" id="bulles-surface"></div>
+        </div>
+        <div class="surface__carte">
+          <p class="kicker">Marseille · Vieux-Port · 21 juillet 1959</p>
+          <h1>On ne plonge plus seulement avec ses poumons.</h1>
+          <p>Jacques-Yves Cousteau baptise une soucoupe d’acier jaune : la SP-350, que tout le monde appelle <em>Denise</em>, du prénom de l’épouse de l’ingénieur Jean Mollard. Deux personnes s’y allongent, l’écoutille se ferme. Ensuite, le monde n’existe plus que par le hublot.</p>
+          <ul class="chiffres">
+            <li><strong>2,85&nbsp;m</strong> de diamètre</li>
+            <li><strong>3,5&nbsp;t</strong> d’acier</li>
+            <li><strong>2</strong> personnes allongées</li>
+            <li><strong>350&nbsp;m</strong> de profondeur prévue</li>
+          </ul>
+        </div>
+        <p class="surface__hint" aria-hidden="true">Faites défiler : on entre dans Denise ↓</p>
+      </div>
+    </section>
+
+    <!-- 2. LE HUBLOT : tout le reste du récit se voit par ce cercle. -->
+    <section class="descente" id="descente">
+      <div class="hublot" id="hublot" data-phase="pont">
+
+        <div class="oeil" aria-hidden="true">
+          <div class="verre" id="verre">
+            <div class="monde" id="monde">
+              <div class="plan plan--air"><img src="images/surface.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--coque"><img src="images/coque.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--sous"><img src="images/sous.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--herbier"><img src="images/herbier.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--route"><img src="images/route.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--tombant"><img src="images/tombant.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--gouffre"><img src="images/gouffre.webp" alt="" width="1280" height="720"></div>
+              <div class="algue algue--a"><img src="images/posidonie.webp" alt="" width="472" height="1248"></div>
+              <div class="algue algue--b"><img src="images/posidonie.webp" alt="" width="472" height="1248"></div>
+            </div>
+
+            <div class="profond" id="profond">
+              <div class="plan plan--nuit"><img src="images/nuit.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--abysse"><img src="images/abysse.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--phares"><img src="images/phares.webp" alt="" width="1280" height="720"></div>
+              <div class="plan plan--fond"><img src="images/fond.webp" alt="" width="1280" height="720"></div>
+              <div class="neige"></div>
+              <div class="faisceau faisceau--g"></div>
+              <div class="faisceau faisceau--d"></div>
+            </div>
+
+            <div class="essaim" id="essaim"></div>
+            <div class="lucioles" id="lucioles"></div>
+            <div class="nappe"></div>
+            <div class="bulles" id="bulles"></div>
+            <div class="voile"></div>
+            <!-- Le phare : un trou de lumière qui suit la souris (ou le doigt). -->
+            <div class="torche" id="torche"></div>
+            <!-- Deux couches qui disent la DIRECTION du défilement. -->
+            <div class="marche" id="marche"></div>
+            <div class="chute" id="chute"></div>
+          </div>
+          <img class="cadre" src="images/hublot.webp" width="919" height="913" alt="">
+        </div>
+
+        <aside class="legende" aria-label="Instruments de bord et récit">
+          <div class="jauges" aria-hidden="true">
+            <p class="compteur"><span id="metres">0</span><small>mètres de fond</small></p>
+            <p class="parcours" id="parcours"><span id="avance">0</span><small>mètres parcourus</small></p>
+          </div>
+
+          <div class="cadrans" aria-hidden="true">
+            <p class="mode"><i class="fleche"></i><span id="mode">à la surface</span></p>
+            <p class="phares" id="phares"><i></i> phares</p>
+          </div>
+
+          <!-- La « voix off » : une phrase courte à la fois. Elle résume les fiches,
+               donc elle est cachée aux lecteurs d’écran (aria-hidden). -->
+          <div class="mots" id="mots" aria-hidden="true">
+            <p class="mot is-on" data-m="0">Le bateau est encore là.</p>
+            <p class="mot" data-m="6">L’écoutille se ferme.</p>
+            <p class="mot" data-m="17">On quitte le jour.</p>
+            <p class="mot" data-m="30">Descendre, d’abord.</p>
+            <p class="mot" data-m="45">On ne descend plus. On avance.</p>
+            <p class="mot" data-m="50">Le fond devient une route.</p>
+            <p class="mot" data-m="58">Le sable s’arrête.</p>
+            <p class="mot" data-m="84">Le tombant.</p>
+            <p class="mot" data-m="106">On bascule.</p>
+            <p class="mot" data-m="134">On tombe, et on regarde.</p>
+            <p class="mot" data-m="168">Le bleu se tait.</p>
+            <p class="mot" data-m="196">Des éclats dans le noir.</p>
+            <p class="mot" data-m="214">On allume.</p>
+            <p class="mot" data-m="248">La mer neige.</p>
+            <p class="mot" data-m="288">Elle n’était pas vide.</p>
+            <p class="mot mot--fin" data-m="330">350 mètres. On y est.</p>
+          </div>
+
+          <!-- Les fiches : le vrai texte du récit. Dans la version animée, une seule
+               est visible à la fois ; dans l’article (sans JS ou mouvement réduit),
+               elles se suivent, chacune avec la vue du hublot. -->
+          <div class="fiches">
+            <article class="fiche is-on" data-from="0" data-to="17">
+              <figure class="fiche__vue"><img src="images/coque.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">0 m · l’immersion</p>
+              <p>On est allongé à plat ventre. Par le hublot, la coque du navire et ses rivets. L’eau monte sur le verre : pas encore un poisson, seulement de l’acier.</p>
+            </article>
+            <article class="fiche" data-from="17" data-to="28">
+              <figure class="fiche__vue"><img src="images/sous.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">On quitte l’air</p>
+              <p>Deux personnes dans une coque d’acier, l’écoutille fermée au-dessus d’elles. Le soleil traverse encore l’eau en rayons. Le courage commence là : accepter de ne plus pouvoir sortir quand on veut.</p>
+            </article>
+            <article class="fiche" data-from="28" data-to="45">
+              <figure class="fiche__vue"><img src="images/herbier.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">L’herbier</p>
+              <p>Les posidonies, une plante à fleurs de Méditerranée, pas une algue. Leurs prairies retiennent le sable et abritent les jeunes poissons. Par le hublot, on les voit de près, à quelques centimètres.</p>
+            </article>
+            <article class="fiche" data-from="45" data-to="58">
+              <figure class="fiche__vue"><img src="images/route.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">Le défilement change de sens</p>
+              <p>La profondeur se fige. Denise aspire l’eau et la rejette par deux tuyères, comme un calmar : on ne descend plus, on <em>avance</em>, à environ 3,7&nbsp;km/h. Le fond n’est plus un décor, c’est une route.</p>
+            </article>
+            <article class="fiche" data-from="58" data-to="84">
+              <figure class="fiche__vue"><img src="images/tombant.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">Le tombant</p>
+              <p>Le sable s’arrête net. Devant, plus rien ne porte. Sur la carte marine, c’est une ligne ; par le hublot, c’est un bord.</p>
+            </article>
+            <article class="fiche" data-from="84" data-to="108">
+              <figure class="fiche__vue"><img src="images/gouffre.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">Le bord</p>
+              <p>On arrête d’avancer et on penche le nez. Le pilote déplace un peu de mercure à l’intérieur de la coque : c’est ce poids liquide qui incline la soucoupe. Le trou n’est pas noir tout de suite : il est bleu, puis de moins en moins bleu.</p>
+            </article>
+            <article class="fiche" data-from="108" data-to="178">
+              <figure class="fiche__vue"><img src="images/nuit.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">Les couleurs s’en vont</p>
+              <p>L’eau avale la lumière couleur par couleur : le rouge disparaît dès les premières dizaines de mètres, puis le jaune, puis le vert. Il ne reste qu’un bleu de plus en plus sombre. William Beebe était descendu plus bas dès 1934, mais suspendu à un câble ; Denise, elle, se promène.</p>
+            </article>
+            <article class="fiche" data-from="178" data-to="212">
+              <p class="kicker">Quatre ou cinq heures, deux personnes</p>
+              <p>Pas de câble vers la surface. En cas de problème, on largue deux lests de fonte de 25&nbsp;kg et la soucoupe remonte seule. Dans le noir, des éclats s’allument puis s’éteignent : des animaux qui fabriquent leur propre lumière. Le courage, ici, c’est de rester et de continuer à noter.</p>
+            </article>
+            <article class="fiche" data-from="212" data-to="248">
+              <figure class="fiche__vue"><img src="images/abysse.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">On allume les phares</p>
+              <p>Pas pour se rassurer : pour voir. Trois projecteurs orientables éclairent jusqu’à une dizaine de mètres, assez pour filmer de près. <span class="consigne">Bougez la souris sur le hublot, ou touchez-le : le phare suit votre regard.</span></p>
+            </article>
+            <article class="fiche" data-from="248" data-to="312">
+              <figure class="fiche__vue"><img src="images/phares.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">La vie, plus bas</p>
+              <p>Dans le faisceau, la mer « neige » : des débris d’algues et d’animaux qui tombent lentement de la surface. On l’appelle la neige marine. C’est la nourriture de ceux qui vivent en bas, là où rien ne pousse.</p>
+            </article>
+            <article class="fiche" data-from="312" data-to="351">
+              <figure class="fiche__vue"><img src="images/fond.webp" alt="" width="1280" height="720" loading="lazy"></figure>
+              <p class="kicker">350 m · le but</p>
+              <p>Des gorgones accrochées à la paroi, en pleine nuit. Sous la lampe, leurs couleurs reviennent : sans lumière, à cette profondeur, plus rien n’a de couleur. Denise fera plus de mille plongées ; son chef pilote, Albert Falco, en mènera des centaines.</p>
+            </article>
+          </div>
+
+          <div class="sonde" aria-hidden="true">
+            <span class="sonde__grad" style="top:0%">0</span>
+            <span class="sonde__grad" style="top:28.6%">100</span>
+            <span class="sonde__grad" style="top:57.1%">200</span>
+            <span class="sonde__grad" style="top:85.7%">300</span>
+            <i class="sonde__curseur" id="curseur"></i>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. CE QUI RESTE : du texte, sans effet. -->
+    <section class="retour" id="retour">
+      <div class="retour__texte">
+        <p class="kicker">Ce que cette plongée a changé</p>
+        <h2>Le monde sous la mer n’est plus une rumeur.</h2>
+        <p>Avant 1959, aller voir loin sous la mer voulait souvent dire pendre au bout d’un câble. Denise emmène deux personnes jusqu’à 350&nbsp;m pendant quatre ou cinq heures, se déplace librement par jets d’eau, filme et remonte. Ce n’est pas une prouesse pour elle-même : c’est un regard. Les herbiers, la neige marine, la vie dans le noir, on les a vus et filmés.</p>
+        <ul class="retour__faits">
+          <li>Conçue par Jacques-Yves Cousteau, l’ingénieur Jean Mollard et l’équipe de l’Office français de recherches sous-marines, à Marseille.</li>
+          <li>Baptisée dans le Vieux-Port le 21 juillet 1959.</li>
+          <li>Propulsion par deux tuyères orientables, assiette réglée par une masse de mercure, trois projecteurs pour filmer.</li>
+          <li>Plus de mille plongées, souvent pilotée par Albert Falco.</li>
+        </ul>
+        <h3>Comment la page est construite</h3>
+        <p>Ici, GSAP ne se contente pas de faire défiler. Le défilement <strong>change de sens</strong> : d’abord il fait descendre, puis il fait avancer sur le fond (la sonde se fige, le compteur de mètres parcourus démarre), puis il fait basculer dans le gouffre et allumer les phares. Remontez : tout revient dans l’ordre, jusqu’au bateau sans un seul poisson.</p>
+        <p class="retour__note">Exemple du métier M06 · images générées pour le cours, ce ne sont pas des photos de Cousteau ni de la Calypso · faits tirés de sources publiques (Société Cousteau, notice SP-350) : SP-350 « Denise », 1959, Jean Mollard, 2,85&nbsp;m, 3,5&nbsp;t, 350&nbsp;m, tuyères, lests de 25&nbsp;kg, baptême à Marseille le 21 juillet 1959.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Option web · Conteur web · Exemple suivant : <a href="../03-macintosh-1984/index.html">Macintosh, 1984</a> · ouvrez aussi la page à 390 pixels de large.</p>
+  </footer>
+</body>
+</html>
