@@ -1,0 +1,53 @@
+/* Exemple M06 · Conteur web — « La dernière traversée »
+   Règle d'or : sans JavaScript ou avec « réduire les animations »,
+   la page est un article complet (image fixe + quatre chapitres). */
+@font-face { font-family: "Fraunces"; src: url("../fonts/fraunces.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url("../fonts/instrument-sans.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+
+:root {
+  --nuit: #0b1630; --creme: #fbf6ec; --or: #e8b45a;
+  --espace: clamp(1.25rem, .8rem + 2vw, 3rem);
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--nuit); color: var(--creme); font: 400 clamp(1rem, .95rem + .3vw, 1.2rem)/1.6 "Instrument Sans", system-ui, sans-serif; }
+h1, h2 { font-family: "Fraunces", Georgia, serif; font-weight: 600; line-height: 1.05; margin: 0 0 .4em; text-wrap: balance; }
+p { margin: 0 0 1em; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--or); outline-offset: 3px; }
+.evitement { position: absolute; left: -9999px; }
+.evitement:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--creme); color: var(--nuit); padding: .6rem 1rem; }
+
+.ouverture {
+  min-height: 100svh; display: grid; align-content: center; padding: var(--espace);
+  background: linear-gradient(#f6b36b, #fbe1b6 70%); color: #2a1d12;
+}
+.surtitre { text-transform: uppercase; letter-spacing: .1em; font-weight: 600; font-size: .85rem; }
+.ouverture h1 { font-size: clamp(3rem, 1rem + 9vw, 9rem); letter-spacing: -.02em; max-width: 10ch; }
+.chapeau { font-size: clamp(1.1rem, 1rem + .6vw, 1.5rem); max-width: 40ch; }
+.fleche { font-size: 2rem; margin-top: 2rem; }
+@media (prefers-reduced-motion: no-preference) { .fleche { animation: flotte 1.6s ease-in-out infinite alternate; } @keyframes flotte { to { translate: 0 .5rem; } } }
+
+/* État fixe (sans JS / mouvement réduit) : l'image, puis les chapitres en colonne. */
+.scene { position: relative; }
+.scene__image { display: block; width: 100%; height: 70svh; }
+.chapitres { list-style: none; margin: 0; padding: var(--espace); display: grid; gap: 2rem; max-width: 46rem; }
+.chapitre__heure { font-weight: 700; color: var(--or); letter-spacing: .05em; margin-bottom: .2rem; }
+.chapitre h2 { font-size: clamp(1.8rem, 1.2rem + 2.5vw, 3.2rem); }
+
+/* État animé : posé par recit.js seulement si GSAP est chargé ET si le mouvement est permis. */
+.anime .scene { height: 100svh; overflow: hidden; }
+.anime .scene__image { position: absolute; inset: 0; height: 100%; }
+.anime .chapitres { position: absolute; inset: auto 0 0 0; padding: var(--espace); max-width: none; display: block; }
+.anime .chapitre {
+  position: absolute; left: var(--espace); bottom: var(--espace);
+  max-width: 30rem; padding: 1.4rem 1.6rem; border-radius: 1rem;
+  background: color-mix(in srgb, var(--nuit) 72%, transparent); backdrop-filter: blur(6px);
+  border: 1px solid #ffffff2a;
+  opacity: 0;
+}
+
+.chiffres { padding: calc(var(--espace) * 2) var(--espace); text-align: center; }
+.chiffres h2 { font-size: clamp(2rem, 1.4rem + 2.5vw, 3.5rem); }
+.chiffres ul { list-style: none; margin: 2rem auto 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(14rem, 100%), 1fr)); gap: 2rem; max-width: 60rem; }
+.chiffres strong { display: block; font: 600 clamp(3rem, 2rem + 4vw, 6rem)/1 "Fraunces", serif; color: var(--or); font-variant-numeric: tabular-nums; }
+.pied { padding: var(--espace); font-size: .9rem; opacity: .8; border-top: 1px solid #ffffff22; }
+.pied p { max-width: 70ch; }
