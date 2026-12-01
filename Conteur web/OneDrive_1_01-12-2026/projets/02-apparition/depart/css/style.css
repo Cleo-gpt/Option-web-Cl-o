@@ -72,7 +72,6 @@ img {
 .chapitre__image {
   width: 100%;
   border-radius: .5rem;
-  data-apparition: fade-in;
 }
 
 .chapitre h2 {
@@ -95,4 +94,25 @@ img {
   background: var(--glace);
 }
 
+/* ---------- Apparition (planche) ----------
+   Seulement si JavaScript tourne (.js) et si la personne
+   n'a pas demandé moins de mouvement. Sinon : tout reste visible. */
+@media (prefers-reduced-motion: no-preference) {
+  /* État caché : transparent, 2 rem plus bas */
+  .js [data-apparition] {
+    opacity: 0;
+    transform: translateY(2rem);
+    transition: opacity .6s ease, transform .6s ease;
+  }
 
+  /* État visible : posé par le script (classe est-visible) */
+  .js [data-apparition].est-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Chapitre 5 : apparition lente */
+  .js [data-apparition="lente"] {
+    transition-duration: 1.2s;
+  }
+}
