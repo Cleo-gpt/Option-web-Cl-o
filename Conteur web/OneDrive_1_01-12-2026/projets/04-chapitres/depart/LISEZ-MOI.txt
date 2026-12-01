@@ -1,0 +1,7 @@
+M06 · Exercice 4 — Une image, quatre lectures
+
+index.html        le contenu complet (textes définitifs, quatre images, légende)
+css/style.css     la mise en forme de base, sans la mise en page du récit
+js/main.js        vide, à écrire
+images/           les quatre états de la berge (SVG)
+planche.md        à remplir avant le code

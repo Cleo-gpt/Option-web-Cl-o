@@ -1,0 +1,8 @@
+M06 · Exercice 2 — Faire apparaître, et se taire
+
+index.html, css/style.css, js/main.js   la page telle que l'agence l'a livrée
+planche.md                                ce que la rédaction avait décidé
+apparition.md                             à remplir
+images/                                   cinq illustrations (SVG)
+
+Ouvrez index.html dans le navigateur (double-clic, ou l'extension Live Server).

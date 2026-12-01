@@ -1,0 +1,13 @@
+{
+ "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+ "landingPage": "/wp-admin/edit.php?post_type=page",
+ "preferredVersions": {"php": "8.3", "wp": "latest"},
+ "login": true,
+ "steps": [
+  {"step": "setSiteLanguage", "language": "fr_FR"},
+  {"step": "setSiteOptions", "options": {"blogname": "Commune des Roches", "permalink_structure": "/%postname%/"}},
+  {"step": "installTheme", "themeData": {"resource": "wordpress.org/themes", "slug": "hello-elementor"}, "options": {"activate": true}},
+  {"step": "installPlugin", "pluginData": {"resource": "wordpress.org/plugins", "slug": "elementor"}},
+  {"step": "runPHP", "code": "<?php require '/wordpress/wp-load.php'; delete_transient('elementor_activation_redirect'); update_option('elementor_onboarded', 1); flush_rewrite_rules();"}
+ ]
+}

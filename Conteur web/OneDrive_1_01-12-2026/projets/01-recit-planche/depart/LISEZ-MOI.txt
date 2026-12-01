@@ -1,0 +1,10 @@
+M06 · Exercice 1 — Du texte reçu à la planche
+
+recit-brut.md       le texte de l'association (trop long, dans le désordre)
+sources-images.md   ce que l'association dit de chaque image
+images/             les cinq images reçues, telles quelles
+chapitres.md        à remplir (étape 2)
+planche.md          à remplir (étape 3)
+assets.md           à remplir (étape 4)
+
+Aucun code dans cet exercice.

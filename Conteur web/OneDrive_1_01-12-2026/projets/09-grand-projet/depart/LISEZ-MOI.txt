@@ -1,0 +1,11 @@
+M06 · Grand projet — Un récit qui tient debout
+
+sujets.md          les trois sujets possibles
+dossier/           chapitres.md, planche.md, assets.md (à remplir et commiter AVANT tout code)
+verification.md    les tests, à la fin
+journal.md         une ligne par séance
+rendu.md           liste du rendu et préparation de l'oral
+
+Voie code : créez un dossier site/ (index.html, css/, js/, images/).
+Voie constructeur : Elementor (WordPress Playground de l'exercice 7 ou WordPress de l'école)
+ou Bricks (WordPress de l'école) ; exportez la page et faites des captures, comme aux exercices 7 et 8.

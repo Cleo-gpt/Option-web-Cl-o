@@ -1,0 +1,15 @@
+M06 · Exercice 7 — Le même récit, dans Elementor
+
+playground-roches.json   la configuration du WordPress d'exercice (WordPress en français,
+                         thème Hello Elementor, extension Elementor gratuite)
+lien-playground.txt      le même WordPress, en un lien : copiez toute la ligne dans Chrome
+planche.md               la planche validée par la commune
+contenu.md               les textes et les textes alternatifs, à copier tels quels
+images/                  quatre images en 800 et 1600 pixels (envoyez celles de 1600)
+elementor.md             vos mesures, à remplir
+fiche-secretaire.md      la fiche pour Mme Rérat, à rédiger
+
+Le WordPress d'exercice tourne dans votre navigateur : rien n'est publié sur Internet.
+Avec Node.js installé, vous pouvez aussi le lancer sur votre ordinateur :
+  npx @wp-playground/cli@latest server --blueprint=playground-roches.json --login
+puis ouvrir l'adresse affichée (http://127.0.0.1:9400).

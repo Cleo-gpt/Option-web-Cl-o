@@ -1,0 +1,7 @@
+M06 · Exercice 3 — Deux plans, sans script
+
+index.html, css/style.css, js/main.js   la scène d'ouverture actuelle
+images/combe-fond.svg                      le plan de fond (ciel, montagnes)
+images/combe-viaduc.svg                    le premier plan (viaduc, train), fond transparent
+planche.md                                 ce que la scène doit faire
+plans.md                                   à remplir

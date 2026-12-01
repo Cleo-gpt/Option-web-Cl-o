@@ -1,0 +1,9 @@
+M06 · Exercice 5 — Épingler, puis dérouler
+
+index.html                 le chapitre 1 de la verrerie, en état fixe
+css/style.css              l'état fixe ; l'état animé est à écrire
+js/main.js                 à écrire
+js/vendor/                 GSAP 3.15.0 et ScrollTrigger (ne pas modifier), et leur licence
+images/                    le four, en 800 et 1920 pixels de large (WebP)
+planche.md                 le chapitre 1, décidé
+timeline.md                à remplir

@@ -1,0 +1,11 @@
+M06 · Exercice 8 — Le même récit, dans Bricks
+
+planche.md       la même planche que l'exercice 7
+contenu.md       les textes et les textes alternatifs des chapitres 1 à 3
+images/          les images des chapitres 1 et 2 (1600 pixels)
+structure.md     l'arbre des blocs, à remplir AVANT de construire
+comparaison.md   les mesures des trois versions, à remplir
+
+Bricks est payant : utilisez le WordPress de l'école (licence de l'école) ou le WordPress
+d'essai de Bricks (try.bricksbuilder.io, compte gratuit), selon la consigne de votre enseignant·e.
+Aucun fichier de licence ne va dans votre rendu.

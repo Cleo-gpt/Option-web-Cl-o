@@ -1,0 +1,9 @@
+M06 · Exercice 6 — La version sobre
+
+index.html, css/, js/   la page livrée par l'agence
+images/                 trois photos telles que reçues (JPEG, 4000 pixels)
+video/ciel.mp4          la vidéo de fond de l'ouverture
+planche.md              ce que le client avait validé
+sobre.md                à remplir
+
+Attention : la page est lourde (environ 13 Mo). Ouvrez-la avec l'onglet Réseau des outils de développement.
