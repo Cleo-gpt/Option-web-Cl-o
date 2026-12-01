@@ -1,0 +1,192 @@
+/* Exemple M06 · La Friche des Câbles, version sobre.
+   Même récit que 04-friche-cables, sans aucune animation : une image et un
+   texte par époque, comme un article. Seul l’en-tête reste collé en haut.
+   Les images font 960 px de large et se chargent au fil de la lecture
+   (loading="lazy") : comparez le poids avec la version 04. */
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+html {
+  scroll-behavior: auto;
+  overflow-x: clip;
+}
+
+body {
+  font-family: Georgia, "Iowan Old Style", serif;
+  color: #241c16;
+  background: #f4efe6;
+  line-height: 1.5;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+h1, h2, h3, p, a {
+  overflow-wrap: break-word;
+  word-break: normal;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #2b211a;
+  color: #f4efe6;
+}
+
+.site-header__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.45rem 1rem;
+  padding-block: 0.7rem;
+}
+
+.site-header__brand {
+  font-weight: 700;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+
+.site-header__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 0.95rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.site-header__nav a {
+  color: #f4efe6;
+  text-decoration: none;
+  font-family: system-ui, sans-serif;
+  font-size: 0.92rem;
+}
+
+.site-header__nav a:hover,
+.site-header__nav a:focus-visible {
+  text-decoration: underline;
+}
+
+.intro { padding: 1.8rem 0 1.6rem; }
+
+.intro__kicker {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6a5340;
+  margin-bottom: 0.5rem;
+  overflow-wrap: break-word;
+}
+
+.intro__title {
+  font-size: 1.65rem;
+  line-height: 1.2;
+  max-width: 18ch;
+}
+
+.intro__lead {
+  margin-top: 0.85rem;
+  max-width: 38rem;
+  color: #3d322a;
+}
+
+.chapter { padding: 1.4rem 0 1.8rem; }
+
+.chapter--alt { background: #e8dfd0; }
+
+.chapter__grid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.chapter__img {
+  width: 100%;
+  border-radius: 2px;
+}
+
+.chapter__year {
+  font-family: system-ui, sans-serif;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8b5a2b;
+  margin-bottom: 0.25rem;
+}
+
+.chapter__title {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+
+.chapter__note {
+  margin-top: 0.55rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.8rem;
+  color: #5c4e43;
+}
+
+.site-footer a { color: inherit; }
+
+.site-footer {
+  padding: 1.4rem 0 2rem;
+  color: #5c4e43;
+  font-family: system-ui, sans-serif;
+  font-size: 0.85rem;
+}
+
+code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.84em;
+}
+
+@media (max-width: 640px) {
+  .site-header__row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-header__nav {
+    width: 100%;
+  }
+
+  .intro__kicker { letter-spacing: 0.04em; }
+
+  .intro__title { font-size: 1.35rem; max-width: none; }
+
+  .intro__lead { font-size: 0.95rem; }
+}
+
+@media (min-width: 800px) {
+  .wrap { padding-inline: 1.4rem; }
+
+  .intro__title { font-size: 2.15rem; }
+
+  .chapter__grid {
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 1.6rem;
+    align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
