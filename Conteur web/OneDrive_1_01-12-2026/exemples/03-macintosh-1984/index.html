@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="fr" class="sans-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Macintosh, 1984 — exemple M06</title>
+  <meta name="description" content="Exemple du métier Conteur web : le lancement du Macintosh, le 24 janvier 1984, raconté au fil du défilement avec GSAP et ScrollTrigger.">
+  <!-- Version animée seulement si JavaScript tourne ET si le système ne demande
+       pas de réduire les animations. Sinon, la page reste un article. -->
+  <script>
+    document.documentElement.classList.replace('sans-js',
+      matchMedia('(prefers-reduced-motion: reduce)').matches ? 'calme' : 'anime');
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/vendor/gsap.min.js" defer></script>
+  <script src="js/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#recit">Aller au récit</a>
+
+  <header class="bar">
+    <p class="bar__brand">Macintosh · 1984</p>
+    <p class="bar__annee" id="annee" aria-live="polite">1983</p>
+    <nav class="bar__nav" aria-label="Chapitres">
+      <a href="#avant">Avant</a>
+      <a href="#souris">Souris</a>
+      <a href="#scene">La salle</a>
+      <a href="#machine">Hello</a>
+      <a href="#bureau">Bureau</a>
+      <a href="#geste">Le doigt</a>
+    </nav>
+  </header>
+  <div class="progres" aria-hidden="true"><i class="progres__barre"></i></div>
+
+  <main id="recit">
+    <section class="intro" id="intro">
+      <div class="intro__cadre">
+        <p class="intro__date">24 janvier 1984</p>
+        <h1 class="intro__titre">Un ordinateur<br>pour tout le monde.</h1>
+        <p class="intro__hint">Descendez. Le récit se déroule avec vous.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" id="avant" data-annee="1983">
+      <div class="chapitre__cadre">
+        <img class="chapitre__img"
+             src="images/avant-terminaux.webp"
+             width="1920" height="1080"
+             alt="Salle d’ordinateurs vers 1983 : rangées de terminaux beige, écrans verts, aucun écran graphique, aucune souris.">
+        <div class="chapitre__voile chapitre__voile--vert"></div>
+        <div class="chapitre__carte">
+          <p class="kicker">Avant</p>
+          <h2>La machine parlait une langue.</h2>
+          <p>Des salles entières de terminaux. Des lignes vertes sur fond noir. Pour ouvrir un fichier, il fallait taper une commande exacte, sans faute. La plupart des gens n’entraient jamais dans ces salles.</p>
+        </div>
+        <p class="term" aria-hidden="true">LOGIN:<span class="term__curseur">_</span></p>
+      </div>
+    </section>
+
+    <section class="chapitre" id="souris" data-annee="1983">
+      <div class="chapitre__cadre">
+        <img class="chapitre__img"
+             src="images/souris.webp"
+             width="1920" height="1080"
+             alt="Souris beige à un bouton, câble spiralé, posée seule sur un bureau en teck, dans un rayon de lumière.">
+        <div class="chapitre__carte">
+          <p class="kicker">Le geste</p>
+          <h2>Puis quelqu’un a posé un objet sur la table.</h2>
+          <p>Un bouton. Un fil. Plus besoin d’apprendre le langage de la machine : on pointe ce que l’on veut. C’est un changement de rapport, pas un gadget.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre" id="scene" data-annee="1984">
+      <div class="chapitre__cadre">
+        <img class="chapitre__img chapitre__img--zoom"
+             src="images/scene-1984.webp"
+             width="1920" height="1080"
+             alt="Salle de théâtre plongée dans le noir : un Macintosh compact beige, seul, sous un projecteur, sur un pupitre au milieu des fauteuils vides.">
+        <div class="chapitre__carte chapitre__carte--clair">
+          <p class="kicker">24 janvier 1984</p>
+          <h2>Une scène. Une machine. Un projecteur.</h2>
+          <p>Au Flint Center de Cupertino, devant l’assemblée des actionnaires d’Apple, Steve Jobs présente le Macintosh 128K. Cent vingt-huit kilo-octets de mémoire, un écran noir et blanc de neuf pouces, une disquette de 3,5 pouces. Et une souris, vendue avec chaque machine.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="hello" id="machine" data-annee="1984">
+      <div class="hello__cadre">
+        <div class="hello__masque">
+          <img class="hello__img"
+               src="images/macintosh.webp"
+               width="1600" height="1200"
+               alt="Macintosh compact beige de 1984, poignée sur le dessus, fente pour disquette, écran allumé d’un blanc chaud, aucun logo.">
+        </div>
+        <p class="hello__mot" aria-label="Hello.">
+          <span>H</span><span>e</span><span>l</span><span>l</span><span>o</span><span>.</span>
+        </p>
+        <p class="hello__legende">Ce jour-là, la machine parle elle-même à la salle, avec une voix de synthèse : « Hello, I’m Macintosh. » L’écran ne demande plus une commande. Il vous salue.</p>
+      </div>
+    </section>
+
+    <section class="chapitre" id="bureau" data-annee="1984">
+      <div class="chapitre__cadre">
+        <img class="chapitre__img"
+             src="images/bureau.webp"
+             width="1920" height="1080"
+             alt="Écran graphique des années 1980 : dossiers pixellisés, une page, une corbeille, un pointeur en forme de flèche, balayage cathodique.">
+        <div class="chapitre__carte">
+          <p class="kicker">Le bureau</p>
+          <h2>Des dossiers. Une corbeille. Un pointeur.</h2>
+          <p>Ce que vous connaissez aujourd’hui — fenêtres, icônes, « glisser » — devient un objet que l’on peut montrer du doigt. Le bureau n’est plus une métaphore de programmeur. C’est la table.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapitre" id="geste" data-annee="1984">
+      <div class="chapitre__cadre">
+        <img class="chapitre__img"
+             src="images/pointer.webp"
+             width="1920" height="1080"
+             alt="Mains d’une personne adulte : une tient une souris beige, l’autre montre l’écran d’un ordinateur des années 1980.">
+        <div class="chapitre__carte">
+          <p class="kicker">Ce qui change vraiment</p>
+          <h2>On ne tape plus le monde. On le montre.</h2>
+          <p>Le Macintosh n’invente pas l’interface graphique : les chercheurs de Xerox PARC l’avaient mise au point dans les années 1970, et l’Apple Lisa l’avait proposée en 1983 pour 9 995 dollars. Le Macintosh la vend 2 495 dollars. Une personne qui n’a jamais ouvert un terminal peut déplacer une page avec la main.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fin" id="aujourd-hui" data-annee="1984">
+      <p class="kicker">Ce qui reste</p>
+      <h2>Vous tenez encore ce geste.</h2>
+      <p>Chaque fois que vous cliquez, vous répétez un geste montré au public en 1984. Ce récit n’est pas une publicité : il raconte un changement de rapport entre une personne et une machine.</p>
+      <h3>Comment la page est construite</h3>
+      <p>GSAP n’ajoute pas un effet par-dessus le texte. Chaque chapitre est une scène <em>épinglée</em> : l’image reste à l’écran pendant que vous faites défiler, une timeline la rapproche, puis la carte de texte arrive et reste lisible. Remontez : tout se <em>rembobine</em>. C’est le geste de l’exercice 5, « Épingler, puis dérouler », appliqué à un récit entier.</p>
+      <p class="fin__note">Exemple du métier M06 · images générées pour le cours, ce ne sont pas des photos d’Apple · faits historiques publics : présentation du Macintosh 128K le 24 janvier 1984 au Flint Center de Cupertino, 128 Ko, écran de 9 pouces, disquette 3,5 pouces, prix de lancement 2 495 dollars (Apple Lisa : 9 995 dollars en 1983).</p>
+    </section>
+  </main>
+
+  <footer class="pied">
+    <p>Option web · Conteur web · Exemple suivant : <a href="../04-friche-cables/index.html">La Friche des Câbles</a> · ouvrez aussi la page à 390 pixels de large.</p>
+  </footer>
+
+</body>
+</html>

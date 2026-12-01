@@ -1,0 +1,329 @@
+/* Exemple M06 · Macintosh, 1984.
+   Deux états, choisis par une classe sur <html> :
+   - « sans-js » ou « calme » (mouvement réduit) : un article, image puis texte ;
+   - « anime » : chaque chapitre est une scène épinglée, pilotée par GSAP. */
+
+*,
+*::before,
+*::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+img { max-width: 100%; height: auto; display: block; }
+
+html { overflow-x: clip; }
+
+body {
+  font-family: Georgia, "Iowan Old Style", "Palatino Linotype", serif;
+  color: #f4efe6;
+  background: #0b0a08;
+  line-height: 1.5;
+  overflow-x: clip;
+}
+
+h1, h2, p, a {
+  overflow-wrap: break-word;
+  max-width: 100%;
+}
+
+.skip {
+  position: absolute;
+  left: 0.75rem;
+  top: -3rem;
+  z-index: 40;
+  padding: 0.4rem 0.7rem;
+  background: #f4efe6;
+  color: #0b0a08;
+}
+
+.skip:focus { top: 0.75rem; }
+
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1rem;
+  padding: 0.7rem 1rem;
+  background: rgba(11, 10, 8, 0.88);
+  border-bottom: 1px solid #2a241c;
+  backdrop-filter: blur(8px);
+}
+
+.anime .bar { position: fixed; inset: 0 0 auto; }
+html { scroll-padding-top: 4rem; }
+
+.bar__brand,
+.bar__annee {
+  font-family: system-ui, sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.bar__annee { color: #c9a227; }
+
+.bar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.85rem;
+}
+
+.bar__nav a {
+  color: #f4efe6;
+  text-decoration: none;
+  font-family: system-ui, sans-serif;
+  font-size: 0.86rem;
+}
+
+.bar__nav a:hover,
+.bar__nav a:focus-visible { text-decoration: underline; }
+
+.anime .progres {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 31;
+  width: 100%;
+  height: 3px;
+  background: transparent;
+}
+
+.progres { display: none; }
+.anime .progres { display: block; }
+.progres__barre {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  background: #c9a227;
+  transform-origin: left center;
+}
+
+.kicker {
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+  color: #c9a227;
+  margin-bottom: 0.4rem;
+}
+
+/* —— intro —— */
+.anime .intro { height: 220vh; }
+
+.anime .intro__cadre { height: 100vh; }
+.intro__cadre {
+  min-height: 80vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  padding: 5rem 1.25rem 2rem;
+  background: #070605;
+}
+
+.intro__date {
+  font-family: system-ui, sans-serif;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+  color: #c9a227;
+  margin-bottom: 1rem;
+}
+
+.intro__titre {
+  font-weight: 500;
+  font-size: clamp(2.2rem, 8vw, 5.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+}
+
+.intro__hint {
+  margin-top: 1.4rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.9rem;
+  color: #b7aea2;
+}
+
+/* —— chapitres épinglés —— */
+.anime .chapitre { height: 260vh; }
+
+.chapitre__cadre {
+  position: relative;
+  overflow: hidden;
+  background: #111;
+}
+.anime .chapitre__cadre { height: 100vh; }
+
+/* Article : l’image, puis la carte en dessous. Animé : l’image plein écran. */
+.chapitre__img {
+  width: 100%;
+  height: 62vh;
+  object-fit: cover;
+  object-position: center;
+}
+.anime .chapitre__img { height: 100%; }
+
+.chapitre__voile { display: none; }
+.anime .chapitre__voile {
+  display: block;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.55));
+  pointer-events: none;
+}
+
+.chapitre__voile--vert {
+  background: linear-gradient(180deg, rgba(8, 24, 10, 0.2), rgba(4, 10, 6, 0.62));
+}
+
+.chapitre__carte {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 1.4rem 1.25rem 2.4rem;
+}
+.anime .chapitre__carte {
+  position: absolute;
+  left: 1.1rem;
+  right: 1.1rem;
+  bottom: 1.6rem;
+  margin: 0;
+  max-width: 34rem;
+  padding: 1.1rem 1.15rem 1.2rem;
+  background: rgba(10, 9, 8, 0.78);
+  border: 1px solid rgba(244, 239, 230, 0.12);
+  backdrop-filter: blur(10px);
+}
+
+.anime .chapitre__carte--clair {
+  background: rgba(244, 239, 230, 0.92);
+  color: #1c1610;
+  border-color: rgba(28, 22, 16, 0.08);
+}
+
+.anime .chapitre__carte--clair .kicker { color: #8a6a12; }
+
+.chapitre__carte h2 {
+  font-weight: 500;
+  font-size: clamp(1.5rem, 3.4vw, 2.15rem);
+  line-height: 1.15;
+  margin-bottom: 0.45rem;
+}
+
+.term { display: none; }
+.anime .term {
+  display: block;
+  position: absolute;
+  top: 18%;
+  left: 8%;
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: clamp(1rem, 2.4vw, 1.5rem);
+  color: #5dff7a;
+  text-shadow: 0 0 18px rgba(60, 255, 110, 0.45);
+  pointer-events: none;
+}
+
+.anime .term__curseur { animation: clignote 1s steps(1) infinite; }
+
+@keyframes clignote {
+  50% { opacity: 0; }
+}
+
+/* —— Hello / machine —— */
+.hello { background: #16130f; }
+.anime .hello { height: 280vh; }
+
+.hello__cadre {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  padding: 5rem 1.25rem 3rem;
+  text-align: center;
+}
+.anime .hello__cadre { height: 100vh; min-height: 0; overflow: hidden; }
+
+.hello__masque {
+  width: min(72vw, 520px, 58vh * 4 / 3);
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  clip-path: circle(75% at 50% 50%);
+}
+
+.hello__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hello__mot {
+  font-size: clamp(3.2rem, 11vw, 6.5rem);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: #f4efe6;
+}
+.hello__mot span { display: inline-block; }
+
+.hello__legende {
+  max-width: 34rem;
+  font-size: 1.05rem;
+  color: #d9d0c3;
+}
+
+/* —— fin —— */
+.fin {
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 18vh 1.25rem 20vh;
+  color: #1c1610;
+  background: #f4efe6;
+}
+
+.fin .kicker { color: #8a6a12; }
+
+.fin h2 {
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  line-height: 1.1;
+  margin: 0.4rem 0 1rem;
+}
+
+.fin em { font-style: italic; }
+.fin h3 { font-size: 1.2rem; font-weight: 600; margin: 2rem 0 0.5rem; }
+.fin p + p { margin-top: 0.9rem; }
+
+.fin code {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.88em;
+}
+
+.fin__note {
+  margin-top: 2rem;
+  font-family: system-ui, sans-serif;
+  font-size: 0.82rem;
+  color: #5c5348;
+}
+
+.pied {
+  padding: 1rem 1.25rem 1.6rem;
+  background: #ebe4d6;
+  color: #3c342c;
+  font-family: system-ui, sans-serif;
+  font-size: 0.86rem;
+}
+
+.pied a { color: inherit; }
+
+@media (min-width: 900px) {
+  .anime .chapitre__carte {
+    left: auto;
+    right: 6vw;
+    bottom: 12vh;
+  }
+}
+
