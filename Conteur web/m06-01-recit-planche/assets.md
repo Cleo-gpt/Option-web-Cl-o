@@ -1,7 +1,23 @@
 # Les assets
 
+> ⚠️ **Dimensions et poids réels non relevés.** Le dossier `images/` du pack reçu le 1er décembre 2026 est vide : les cinq fichiers annoncés dans `sources-images.md` n'y sont pas. Les colonnes « réel » sont à compléter dès que les images seront récupérées (aperçu macOS : Outils → Afficher l'inspecteur ; ou `sips -g pixelWidth -g pixelHeight fichier.jpg` et `ls -lh`). Les textes alternatifs sont à relire en regardant chaque image.
+
 | Fichier final | Chapitre | Rôle dans le récit | Dimensions | Format | Poids visé | Crédit et licence | Texte alternatif |
 |---|---|---|---|---|---|---|---|
-| | | | | | | | |
+| `four.webp` (depuis `IMG_4471.jpg`) | 1 et 3 | Le feu qui ne s'arrête jamais (ch. 1, zoom) puis qui s'éteint (ch. 3, noir et blanc). Un seul fichier : le noir et blanc est fait en CSS (`filter: grayscale(1)`), il n'y a donc pas de deuxième téléchargement. | Visé : 1920 px de large + version téléphone 800 px. Réel : *à relever* | WebP | 280 ko (800 px : 80 ko) | Photo : Monique Jaccard, maquette du four, Musée régional. Licence : **à obtenir par écrit** (autorisation de Mme Jaccard, idéalement CC BY 4.0). Vérifier aussi que le musée autorise la publication de photos de ses objets. | « Maquette du four de la Verrerie de Sainte-Croix, exposée au Musée régional. » |
+| `souffleurs-1962.webp` (depuis `souffleurs-1962.jpg`) | 2 | Le geste : les verriers au travail, en 1962. | Visé : 1600 px de large au plus, sans agrandir au-delà de l'original (photo d'archive) + version 800 px. Réel : *à relever* | WebP | 220 ko (800 px : 70 ko) | « Photo : Émile Bovet, 1962. » Licence : **à obtenir par écrit**. L'accord oral de sa fille ne suffit pas : il faut une autorisation écrite de la personne qui détient les droits, qui précise l'usage (site web) et le crédit. | « Une équipe de souffleurs de verre au travail dans la halle de la verrerie, en 1962. » *(à préciser : nombre de personnes, geste visible)* |
+| `halle-vide.webp` (**image à obtenir**, remplace `nef-vide.jpg`) | 4 | Le lieu à l'abandon, entre 1978 et 2014. | Visé : 1600 px de large + version 800 px | WebP | 220 ko (800 px : 70 ko) | À définir selon la source (voir ci-dessous). | « La halle de la verrerie vide, vitres cassées. » *(à adapter à la photo reçue)* |
+| `ateliers-2026.webp` (depuis `ateliers-2026.jpg`) | 5 | La vie revenue sous la charpente d'origine. | Visé : 1920 px de large + version 800 px. Réel : *à relever* | WebP | 280 ko (800 px : 80 ko) | « Photo : Coopérative La Halle, CC BY 4.0. » Avec un lien vers la licence. Garder une trace écrite (courriel) de leur accord. | « Les ateliers installés sous la charpente d'origine de la halle, en 2026. » *(à préciser selon ce qu'on voit)* |
+
+**Poids total visé** (versions 1920 px, premier chargement sur ordinateur) : 280 + 220 + 220 + 280 = **1000 ko**. Le chapitre 3 réutilise `four.webp`, déjà en cache. On reste sous le budget de 1,5 Mo de l'exercice, ce qui laisse environ 500 ko pour les polices et le code. Sur téléphone (versions 800 px) : environ 300 ko.
+
+Aucune image retenue ne contient de texte. Les titres, dates et légendes sont en HTML.
 
 ## Les images que je n'utilise pas, ou que je dois remplacer
+
+| Image reçue | Décision | Raison | Solution |
+|---|---|---|---|
+| `nef-vide.jpg` | **Écartée** | Auteur et licence inconnus : une image trouvée sur internet n'est pas libre parce qu'elle « ressemble ». En plus, ce n'est pas la verrerie de Sainte-Croix : la montrer comme telle serait faux. | 1) Demander à l'association, à la commune ou à la famille d'Émile Bovet une photo d'archive de la halle vide (1979-2013). 2) Sinon, photographier la charpente d'origine lors de la visite du premier samedi du mois, avec la légende « La charpente d'origine, aujourd'hui », sans la faire passer pour une photo d'époque. |
+| `affiche-anniversaire.jpg` | **Écartée en haut de page** | Le titre est écrit dans l'image : un lecteur d'écran ne le lit pas, on ne peut pas le traduire, et il devient illisible sur téléphone. Le crédit (graphiste) et la licence ne sont pas donnés. | Le titre de la page s'écrit en HTML. Demander à l'association la version de l'affiche sans texte et le nom du ou de la graphiste. L'affiche complète peut être proposée en lien (PDF) dans le bloc « Venir voir ». |
+| `IMG_4471.jpg` | **Retenue, à condition** | C'est une maquette, pas le vrai four : la légende doit le dire. | Autorisation écrite de Mme Jaccard ; vérifier le règlement photo du Musée régional. |
+| `souffleurs-1962.jpg` | **Retenue, à condition** | Accord seulement oral, donné par une proche. | Autorisation écrite de la personne qui détient les droits, avec le crédit exact. |
