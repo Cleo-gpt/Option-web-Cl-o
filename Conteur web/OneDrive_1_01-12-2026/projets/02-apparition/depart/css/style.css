@@ -94,15 +94,4 @@ img {
   background: var(--glace);
 }
 
-/* ---------- Animations ---------- */
-.reveal {
-  position: relative;
-  top: 60px;
-  opacity: 0;
-  transition: all 1s ease;
-}
 
-.reveal.visible {
-  top: 0;
-  opacity: 1;
-}
