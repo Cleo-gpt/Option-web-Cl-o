@@ -1,0 +1,106 @@
+/* La même berge, quatre fois — Les Planches-sur-Sarine */
+/* Mise en forme de base : la mise en page du récit (grille, image collée) reste à écrire. */
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --encre: #1f2a2e;
+  --encre-douce: #4a5a60;
+  --fond: #f5f3ee;
+  --berge: #e6e0d3;
+  --alerte: #b3261e;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+}
+
+.entete__sur {
+  margin: 0 0 .5rem;
+  font-size: .9rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--encre-douce);
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.1;
+}
+
+.entete__chapo {
+  margin: 1rem 0 0;
+  font-size: 1.25rem;
+}
+
+/* ---------- Récit ---------- */
+.recit {
+  max-width: 75rem;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.recit__figure {
+  margin: 0;
+}
+
+.recit__image {
+  width: 100%;
+  border-radius: .25rem;
+}
+
+.recit__legende {
+  margin-top: .5rem;
+  font-size: .95rem;
+  color: var(--encre-douce);
+}
+
+.etape {
+  max-width: 38rem;
+  padding: 1.5rem;
+  background: #ffffff;
+  border-left: 4px solid var(--alerte);
+}
+
+.etape h2 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+  line-height: 1.2;
+}
+
+.etape p {
+  margin: 0;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 2rem 1rem;
+  font-size: .9rem;
+  text-align: center;
+  color: var(--encre-douce);
+  background: var(--berge);
+}
