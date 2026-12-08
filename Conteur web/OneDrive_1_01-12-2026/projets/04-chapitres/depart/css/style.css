@@ -64,8 +64,16 @@ img {
   padding: 1rem;
 }
 
+.recit__etapes {
+  display: grid;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
 .recit__figure {
   margin: 0;
+  display: grid;
+  gap: .5rem;
 }
 
 .recit__image {
@@ -77,6 +85,7 @@ img {
   margin-top: .5rem;
   font-size: .95rem;
   color: var(--encre-douce);
+  grid-column: 1 / -1;
 }
 
 .etape {
@@ -103,4 +112,18 @@ img {
   text-align: center;
   color: var(--encre-douce);
   background: var(--berge);
+}
+
+@media (min-width: 40rem) {
+  .entete {
+    padding: 4rem 2rem 3rem;
+  }
+
+  .recit {
+    padding: 2rem;
+  }
+
+  .recit__figure {
+    grid-template-columns: 1fr 1fr;
+  }
 }
