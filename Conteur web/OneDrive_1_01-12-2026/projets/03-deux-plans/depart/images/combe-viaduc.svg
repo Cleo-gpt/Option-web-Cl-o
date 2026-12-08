@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <!-- Premier plan : viaduc à cinq arches et train rouge, fond transparent (illustration provisoire de l'exercice) -->
+  <!-- Versants de la vallée -->
+  <path d="M0 860 L260 900 L300 1200 L0 1200 Z" fill="#2E2433"/>
+  <path d="M1600 860 L1340 900 L1300 1200 L1600 1200 Z" fill="#2E2433"/>
+  <!-- Tablier -->
+  <rect x="0" y="830" width="1600" height="34" fill="#3B2F38"/>
+  <!-- Cinq arches -->
+  <path fill="#3B2F38" d="
+    M260 864 L1340 864 L1340 1200 L1292 1200
+    Q1292 1000 1196 1000 Q1100 1000 1100 1200 L1068 1200
+    Q1068 1000 972 1000 Q876 1000 876 1200 L844 1200
+    Q844 1000 748 1000 Q652 1000 652 1200 L620 1200
+    Q620 1000 524 1000 Q428 1000 428 1200 L396 1200
+    Q396 1000 330 1000 Q260 1000 260 1200 Z"/>
+  <!-- Train rouge de 18 h 12 -->
+  <g>
+    <rect x="560" y="772" width="170" height="58" rx="8" fill="#B3261E"/>
+    <rect x="740" y="772" width="170" height="58" rx="8" fill="#B3261E"/>
+    <rect x="920" y="772" width="190" height="58" rx="14" fill="#B3261E"/>
+    <g fill="#FBE3B0">
+      <rect x="578" y="784" width="34" height="18" rx="3"/><rect x="624" y="784" width="34" height="18" rx="3"/><rect x="670" y="784" width="34" height="18" rx="3"/>
+      <rect x="758" y="784" width="34" height="18" rx="3"/><rect x="804" y="784" width="34" height="18" rx="3"/><rect x="850" y="784" width="34" height="18" rx="3"/>
+      <rect x="938" y="784" width="34" height="18" rx="3"/><rect x="984" y="784" width="34" height="18" rx="3"/><rect x="1048" y="784" width="44" height="22" rx="4"/>
+    </g>
+  </g>
+</svg>

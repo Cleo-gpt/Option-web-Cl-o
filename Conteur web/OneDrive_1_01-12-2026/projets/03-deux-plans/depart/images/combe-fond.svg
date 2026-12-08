@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1200" width="1600" height="1200">
+  <!-- Plan de fond : ciel du soir et montagnes (illustration provisoire de l'exercice) -->
+  <defs>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F3C98B"/>
+      <stop offset="0.45" stop-color="#EFA273"/>
+      <stop offset="0.75" stop-color="#C9696B"/>
+      <stop offset="1" stop-color="#7E4A6E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1200" fill="url(#ciel)"/>
+  <circle cx="1120" cy="610" r="90" fill="#FBE3B0" opacity="0.9"/>
+  <path d="M0 760 L180 600 L330 700 L520 520 L700 680 L860 560 L1040 700 L1230 540 L1420 690 L1600 590 L1600 1200 L0 1200 Z" fill="#8C5A78"/>
+  <path d="M0 880 L220 760 L420 850 L640 740 L880 860 L1100 770 L1340 870 L1600 780 L1600 1200 L0 1200 Z" fill="#5E3F5C"/>
+  <text x="40" y="1170" font-family="system-ui, sans-serif" font-size="22" fill="#F1E3EC" opacity="0.8">Illustration provisoire — l'originale manque dans le pack</text>
+</svg>

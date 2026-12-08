@@ -1,0 +1,102 @@
+/* Le viaduc de la Combe — scène d'ouverture (version du prestataire) */
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --encre: #2a2320;
+  --fond: #fbf6ef;
+  --rouge: #b3261e;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Scène d'ouverture ---------- */
+.scene {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  /* Le fond : ciel du soir et montagnes, collé à l'écran */
+  background-image: url("../images/combe-fond.svg");
+  background-size: cover;
+  background-position: center top;
+  background-attachment: fixed;
+}
+
+.scene__viaduc {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+}
+
+.scene__texte {
+  position: absolute;
+  top: 12%;
+  left: 0;
+  right: 0;
+  padding: 0 1rem;
+  text-align: center;
+  color: #ffffff;
+}
+
+.scene__texte h1 {
+  margin: 0;
+  font-size: 5.5rem;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.scene__texte p {
+  max-width: 36rem;
+  margin: 1rem auto 0;
+  font-size: 1.35rem;
+}
+
+/* ---------- Contenu ---------- */
+.contenu {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+.contenu h2 {
+  margin: 2.5rem 0 .5rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--rouge);
+}
+
+.contenu h2:first-child {
+  margin-top: 0;
+}
+
+.contenu p {
+  margin: 0 0 1rem;
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 2rem 1rem;
+  font-size: .9rem;
+  text-align: center;
+  background: #efe4d6;
+}
