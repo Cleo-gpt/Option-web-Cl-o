@@ -32,13 +32,20 @@ img {
   position: relative;
   height: 100vh;
   overflow: hidden;
-  /* Le fond : ciel du soir et montagnes, collé à l'écran */
-  background-image: url("../images/combe-fond.svg");
-  background-size: cover;
-  background-position: center top;
-  background-attachment: fixed;
 }
 
+/* Plan de fond : ciel et montagnes, 10 % de marge en haut et en bas */
+.scene__fond {
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 100%;
+  height: 120%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Premier plan : viaduc et train */
 .scene__viaduc {
   position: absolute;
   left: 0;
@@ -54,16 +61,17 @@ img {
   top: 12%;
   left: 0;
   right: 0;
-  padding: 0 1rem;
+  padding: 1.5rem 1rem;
   text-align: center;
   color: #ffffff;
+  /* Bandeau opaque : blanc sur #3B2F38 = contraste mesuré dans plans.md */
+  background: #3B2F38;
 }
 
 .scene__texte h1 {
   margin: 0;
-  font-size: 5.5rem;
+  font-size: clamp(2rem, 6vw, 3.5rem);
   line-height: 1.05;
-  white-space: nowrap;
 }
 
 .scene__texte p {
