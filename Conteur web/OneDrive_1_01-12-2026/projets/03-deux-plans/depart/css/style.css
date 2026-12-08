@@ -31,7 +31,7 @@ img {
 .scene {
   position: relative;
   height: 100vh;
-  overflow: hidden;
+  overflow: clip; /* clip et non hidden : hidden bloquerait animation-timeline: view() */
 }
 
 /* Plan de fond : ciel et montagnes, 10 % de marge en haut et en bas */
@@ -107,4 +107,17 @@ img {
   font-size: .9rem;
   text-align: center;
   background: #efe4d6;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+  @keyframes defilement {
+    0% { transform: translateY(-8%); }
+    100% { transform: translateY(8%); }
+  }
+   .scene__fond {
+    animation: defilement linear both;
+    animation-timeline: view();
+    animation-range: cover 0% cover 100%;
+  }
+  }
 }
