@@ -1,0 +1,112 @@
+/* La Verrerie de Sainte-Croix — chapitre 1 */
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --encre: #241c18;
+  --encre-douce: #5a4c44;
+  --fond: #f7f1ea;
+  --nuit: #1b1411;
+  --braise: #c2410c;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, "Segoe UI", sans-serif;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--encre);
+  background: var(--fond);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- En-tête ---------- */
+.entete {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 3rem 1rem 2rem;
+}
+
+.entete__sur {
+  margin: 0 0 .5rem;
+  font-size: .9rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: var(--encre-douce);
+}
+
+.entete h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.2rem);
+  line-height: 1.1;
+}
+
+/* ---------- Scène (état fixe) ----------
+   Ce que l'on voit sans mouvement : le titre, l'image à 100 %,
+   les trois phrases l'une sous l'autre. */
+.scene {
+  color: #ffffff;
+  background: var(--nuit);
+}
+
+.scene__titre {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 1rem;
+  font-size: clamp(1.6rem, 4.5vw, 2.6rem);
+  line-height: 1.15;
+}
+
+.scene__image {
+  width: 100%;
+}
+
+.scene__textes {
+  max-width: 50rem;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 2.5rem;
+  list-style: none;
+}
+
+.scene__texte {
+  font-size: 1.25rem;
+}
+
+.scene__texte + .scene__texte {
+  margin-top: 1rem;
+}
+
+/* ---------- Suite ---------- */
+.suite {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 4rem 1rem;
+}
+
+.suite h2 {
+  margin: 0 0 .5rem;
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  color: var(--braise);
+}
+
+/* ---------- Pied de page ---------- */
+.pied {
+  padding: 2rem 1rem;
+  font-size: .9rem;
+  text-align: center;
+  color: var(--encre-douce);
+  background: #ece2d6;
+}
+
+/* ---------- État animé (classe anime posée par le script) ----------
+   À écrire (étape 2). */
