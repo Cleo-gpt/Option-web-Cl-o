@@ -193,3 +193,8 @@ img {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .js .recit__image {
+    transition: none;
+  }
+}
