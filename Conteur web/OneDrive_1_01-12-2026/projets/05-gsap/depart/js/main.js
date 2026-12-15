@@ -20,7 +20,6 @@ mm.add('(prefers-reduced-motion: no-preference)', function() {
       end: '+=200%',
       pin: true,
       scrub: 1,
-      markers: true
     }
   });
 
