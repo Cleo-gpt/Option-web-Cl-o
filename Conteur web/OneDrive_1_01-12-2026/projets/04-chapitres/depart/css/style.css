@@ -127,3 +127,68 @@ img {
     grid-template-columns: 1fr 1fr;
   }
 }
+
+/* ---------- Image collée (seulement avec JavaScript) ---------- */
+/* Sans JavaScript, la classe js n'existe pas : la grille ci-dessus reste. */
+
+/* Téléphone d'abord : l'image collée dans la moitié haute de l'écran */
+.js .recit__figure {
+  position: sticky;
+  top: 0;
+  height: 50vh;
+  grid-template-columns: 1fr;   /* une seule case, même au-dessus de 40rem */
+  grid-template-rows: 1fr auto; /* l'image, puis la légende */
+  background: var(--fond);
+}
+
+/* Les quatre images superposées dans la même case, toutes cachées */
+.js .recit__image {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity .6s ease;
+}
+
+/* Seule l'image qui correspond à data-etat est visible */
+.js .recit__figure[data-etat="0"] .recit__image:nth-child(1),
+.js .recit__figure[data-etat="1"] .recit__image:nth-child(2),
+.js .recit__figure[data-etat="2"] .recit__image:nth-child(3),
+.js .recit__figure[data-etat="3"] .recit__image:nth-child(4) {
+  opacity: 1;
+}
+
+/* Les textes passent par-dessus l'image, sur leur fond blanc opaque,
+   bien espacés pour passer un par un au milieu de l'écran */
+.js .recit__etapes {
+  position: relative;
+  z-index: 1;
+  gap: 70vh;
+  margin-top: 0;
+  padding: 10vh 0 50vh;
+}
+
+/* Grand écran : texte à gauche, image à droite sur toute la hauteur */
+@media (min-width: 60rem) {
+  .js .recit {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: 2rem;
+  }
+
+  .js .recit__figure {
+    grid-column: 2;
+    grid-row: 1;
+    align-self: start; /* sinon la figure s'étire et sticky ne fait plus rien */
+    height: 100vh;
+    padding: 1rem 0;
+  }
+
+  .js .recit__etapes {
+    grid-column: 1;
+    grid-row: 1;
+    padding-top: 40vh;
+  }
+}
